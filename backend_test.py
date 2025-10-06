@@ -327,7 +327,7 @@ class MeetingAssistantTester:
             "language_code": "es"
         }
         
-        response = self.make_request("POST", f"/meetings/{self.test_meeting_id}/translate", translation_data)
+        response = self.make_request("POST", f"/meetings/{self.test_meeting_id}/translate", translation_data, use_params=True)
         
         if response and response.status_code == 200:
             data = response.json()
