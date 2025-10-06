@@ -352,7 +352,7 @@ class MeetingAssistantTester:
             "duration": 60.0
         }
         
-        response = self.make_request("POST", "/meetings", meeting_data)
+        response = self.make_request("POST", "/meetings", meeting_data, use_params=True)
         if not response or response.status_code != 200:
             self.log_test("Translate Unprocessed Meeting", "FAIL", "Could not create test meeting")
             return False
@@ -364,7 +364,7 @@ class MeetingAssistantTester:
             "language_code": "fr"
         }
         
-        response = self.make_request("POST", f"/meetings/{unprocessed_meeting_id}/translate", translation_data)
+        response = self.make_request("POST", f"/meetings/{unprocessed_meeting_id}/translate", translation_data, use_params=True)
         
         if response and response.status_code == 400:
             data = response.json()
