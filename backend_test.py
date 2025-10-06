@@ -12,7 +12,7 @@ from datetime import datetime
 import uuid
 
 # Configuration
-BASE_URL = "http://172.20.10.6:8001/api"
+BASE_URL = "http://localhost:8001/api"
 TEST_USER_EMAIL = "testuser@meetingassistant.com"
 TEST_USER_PASSWORD = "SecurePassword123!"
 TEST_USER_NAME = "Test User"
