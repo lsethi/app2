@@ -30,7 +30,7 @@ class MeetingAssistantTester:
         status_symbol = "✅" if status == "PASS" else "❌"
         print(f"{status_symbol} {test_name}: {details}")
         
-    def make_request(self, method, endpoint, data=None, headers=None, auth_required=True):
+    def make_request(self, method, endpoint, data=None, headers=None, auth_required=True, use_params=False):
         """Make HTTP request with proper headers"""
         url = f"{self.base_url}{endpoint}"
         request_headers = {"Content-Type": "application/json"}
@@ -45,7 +45,10 @@ class MeetingAssistantTester:
             if method.upper() == "GET":
                 response = self.session.get(url, headers=request_headers)
             elif method.upper() == "POST":
-                response = self.session.post(url, json=data, headers=request_headers)
+                if use_params:
+                    response = self.session.post(url, params=data, headers=request_headers)
+                else:
+                    response = self.session.post(url, json=data, headers=request_headers)
             elif method.upper() == "DELETE":
                 response = self.session.delete(url, headers=request_headers)
             else:
