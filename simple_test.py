@@ -9,10 +9,11 @@ def test_registration_and_login():
     print("Testing registration...")
     
     # Test registration
+    import time
     reg_data = {
-        "email": "testuser2@example.com",
+        "email": f"testuser{int(time.time())}@example.com",
         "password": "password123",
-        "full_name": "Test User 2"
+        "full_name": "Test User"
     }
     
     response = requests.post(f"{BASE_URL}/register", json=reg_data, timeout=10)
