@@ -52,7 +52,7 @@ def test_registration_and_login():
                     "target_language": "Spanish",
                     "language_code": "es"
                 }
-                translate_response = requests.post(f"{BASE_URL}/meetings/{meeting_id}/translate", json=translate_data, headers=headers, timeout=30)
+                translate_response = requests.post(f"{BASE_URL}/meetings/{meeting_id}/translate", params=translate_data, headers=headers, timeout=30)
                 print(f"Translation status: {translate_response.status_code}")
                 if translate_response.status_code == 200:
                     print("✅ Translation successful")
