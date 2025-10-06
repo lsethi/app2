@@ -32,7 +32,7 @@ def test_registration_and_login():
             "duration": 60.0
         }
         
-        meeting_response = requests.post(f"{BASE_URL}/meetings", data=meeting_data, headers=headers, timeout=10)
+        meeting_response = requests.post(f"{BASE_URL}/meetings", params=meeting_data, headers=headers, timeout=10)
         print(f"Meeting creation status: {meeting_response.status_code}")
         if meeting_response.status_code == 200:
             meeting = meeting_response.json()
