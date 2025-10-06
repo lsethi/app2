@@ -219,7 +219,7 @@ class MeetingAssistantTester:
             "duration": 120.5
         }
         
-        response = self.make_request("POST", "/meetings", meeting_data)
+        response = self.make_request("POST", "/meetings", meeting_data, use_params=True)
         
         if response and response.status_code == 200:
             data = response.json()
